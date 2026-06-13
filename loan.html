@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 - 월 상환금·총이자 계산 | 계산기툴</title>
+<meta name="description" content="대출 원금·금리·기간으로 월 상환금과 총이자를 계산합니다. 원리금균등·원금균등·만기일시 상환방식별로 비교하세요.">
+<link rel="canonical" href="https://calctool.pages.dev/loan">
+<meta property="og:url" content="https://calctool.pages.dev/loan">
+<meta property="og:title" content="대출 이자 계산기">
+<meta property="og:description" content="대출 원금·금리·기간으로 월 상환금과 총이자를 계산합니다. 원리금균등·원금균등·만기일시 상환방식별로 비교하세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"원리금균등과 원금균등의 차이는?","acceptedAnswer":{"@type":"Answer","text":"원리금균등은 매달 같은 금액을 갚고, 원금균등은 매달 같은 원금에 남은 이자를 더해 갚아 총이자가 더 적습니다."}},{"@type":"Question","name":"중도상환수수료도 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 순수 원금과 이자만 계산하며 수수료·보증료는 금융기관마다 달라 포함하지 않았습니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">계산기<span>툴</span></a>
+    <nav class="main-nav">
+      <a href="/salary">연봉실수령액</a>
+      <a href="/wage">시급</a>
+      <a href="/loan">대출이자</a>
+      <a href="/severance">퇴직금</a>
+      <a href="/age">만나이</a>
+      <a href="/dday">D-day</a>
+      <a href="/pyeong">평수</a>
+      <a href="/bmi">BMI</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<h1>대출 이자 계산기</h1>
+<p class="lead">대출 원금·금리·기간을 넣으면 <strong>월 상환금과 총이자</strong>를 상환방식별로 계산합니다.</p>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 상단 -->
+<div class="card">
+  <div class="calc-form">
+    <div class="field">
+      <label for="principal">대출 원금 <span class="sub">(원)</span></label>
+      <input type="text" id="principal" inputmode="numeric" placeholder="예: 100,000,000">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="rate">연 이자율 <span class="sub">(%)</span></label>
+        <input type="number" id="rate" value="4.5" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="months">기간 <span class="sub">(개월)</span></label>
+        <input type="number" id="months" value="360" min="1">
+      </div>
+    </div>
+    <div class="field">
+      <label>상환 방식</label>
+      <div class="radio-pills">
+        <label><input type="radio" name="method" value="eqpay" checked><span>원리금균등</span></label>
+        <label><input type="radio" name="method" value="eqprin"><span>원금균등</span></label>
+        <label><input type="radio" name="method" value="bullet"><span>만기일시</span></label>
+      </div>
+    </div>
+    <button class="calc-btn" id="go">계산하기</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<h2>상환 방식 차이</h2>
+<ul>
+  <li><strong>원리금균등상환:</strong> 매달 같은 금액(원금+이자)을 갚습니다. 가장 흔한 방식으로 매달 부담이 일정합니다.</li>
+  <li><strong>원금균등상환:</strong> 매달 같은 원금에 남은 이자를 더해 갚습니다. 초반 부담이 크지만 총이자가 가장 적습니다.</li>
+  <li><strong>만기일시상환:</strong> 매달 이자만 내다가 만기에 원금을 한 번에 갚습니다. 매달 부담은 적지만 총이자가 가장 많습니다.</li>
+</ul>
+
+<h2>사용 방법</h2>
+<ol class="steps">
+  <li>대출 원금, 연 이자율, 기간(개월)을 입력합니다. (30년 = 360개월)</li>
+  <li>상환 방식을 고릅니다.</li>
+  <li>계산하기를 누르면 월 상환금과 총이자를 확인할 수 있습니다.</li>
+</ol>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><h3>중도상환수수료도 계산되나요?</h3><p>아니요. 이 계산기는 순수 원금·이자만 계산합니다. 중도상환수수료, 보증료 등은 은행마다 달라 포함하지 않았습니다.</p></div>
+<div class="faq-item"><h3>변동금리 대출도 계산되나요?</h3><p>입력한 금리가 만기까지 유지된다고 가정한 고정금리 기준입니다. 변동금리는 금리가 바뀔 때마다 다시 계산해야 합니다.</p></div>
+
+<div class="note-box">참고용 예상치이며, 실제 대출 조건은 금융기관 약정에 따릅니다. 본 계산기는 금융상품을 추천하지 않습니다.</div>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 하단 -->
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a href="/about">사이트 소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </div>
+    <div>© 2026 계산기툴 · 모든 계산은 브라우저 안에서 이루어집니다.</div>
+  </div>
+</footer>
+<script src="/js/calc.js"></script>
+<script>
+
+(function(){
+  var C = window.Calc;
+  var principal = document.getElementById("principal");
+  C.bindComma(principal);
+  function calc(){
+    var P = C.parse(principal);
+    var annualRate = parseFloat(document.getElementById("rate").value)||0;
+    var n = parseInt(document.getElementById("months").value,10)||0;
+    var method = document.querySelector("input[name=method]:checked").value;
+    if(P<=0||n<=0){ document.getElementById("result").innerHTML=""; return; }
+    var r = annualRate/100/12;
+    var rows="", totalInterest=0, headline="", headlabel="";
+    if(method==="eqpay"){
+      var m = r>0 ? P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : P/n;
+      var total = m*n; totalInterest = total-P;
+      headline=C.won(m); headlabel="매월 상환금 (원리금균등)";
+      rows='<tr><td>매월 상환금</td><td>'+C.won(m)+'</td></tr>'
+         + '<tr><td>총 상환금</td><td>'+C.won(total)+'</td></tr>';
+    } else if(method==="eqprin"){
+      var prin = P/n;
+      var first = prin + P*r;
+      var last = prin + prin*r;
+      // 총이자 = 합계
+      var bal=P; var ti=0;
+      for(var i=0;i<n;i++){ ti+=bal*r; bal-=prin; }
+      totalInterest=ti;
+      headline=C.won(first); headlabel="첫 달 상환금 (원금균등)";
+      rows='<tr><td>첫 달 상환금</td><td>'+C.won(first)+'</td></tr>'
+         + '<tr><td>마지막 달 상환금</td><td>'+C.won(last)+'</td></tr>'
+         + '<tr><td>매월 원금</td><td>'+C.won(prin)+'</td></tr>'
+         + '<tr><td>총 상환금</td><td>'+C.won(P+ti)+'</td></tr>';
+    } else {
+      var interest = P*r;
+      totalInterest = interest*n;
+      headline=C.won(interest); headlabel="매월 이자 (만기일시)";
+      rows='<tr><td>매월 이자</td><td>'+C.won(interest)+'</td></tr>'
+         + '<tr><td>만기 상환 원금</td><td>'+C.won(P)+'</td></tr>'
+         + '<tr><td>총 상환금</td><td>'+C.won(P+totalInterest)+'</td></tr>';
+    }
+    document.getElementById("result").innerHTML =
+      '<div class="result-box">'
+      + '<p class="result-main">'+headlabel+'</p>'
+      + '<p class="result-big">'+headline+'</p>'
+      + '<table class="breakdown">'+rows
+      + '<tr class="total"><td>총 이자</td><td>'+C.won(totalInterest)+'</td></tr>'
+      + '</table></div>';
+  }
+  document.getElementById("go").addEventListener("click", calc);
+})();
+
+</script>
+</body>
+</html>

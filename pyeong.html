@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수 변환기 - 평 ㎡ 제곱미터 변환 | 계산기툴</title>
+<meta name="description" content="평과 제곱미터(㎡)를 서로 변환합니다. 아파트·부동산 면적을 평형으로 쉽게 확인하세요. 1평은 약 3.3058㎡입니다.">
+<link rel="canonical" href="https://calctool.pages.dev/pyeong">
+<meta property="og:url" content="https://calctool.pages.dev/pyeong">
+<meta property="og:title" content="평수 변환기 (평 ↔ ㎡)">
+<meta property="og:description" content="평과 제곱미터(㎡)를 서로 변환합니다. 아파트·부동산 면적을 평형으로 쉽게 확인하세요. 1평은 약 3.3058㎡입니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"1평은 몇 ㎡인가요?","acceptedAnswer":{"@type":"Answer","text":"1평은 약 3.3058㎡입니다. 반대로 1㎡는 약 0.3025평입니다."}},{"@type":"Question","name":"32평은 몇 ㎡인가요?","acceptedAnswer":{"@type":"Answer","text":"32평은 약 106㎡입니다. 평에 3.3058을 곱하면 ㎡가 됩니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">계산기<span>툴</span></a>
+    <nav class="main-nav">
+      <a href="/salary">연봉실수령액</a>
+      <a href="/wage">시급</a>
+      <a href="/loan">대출이자</a>
+      <a href="/severance">퇴직금</a>
+      <a href="/age">만나이</a>
+      <a href="/dday">D-day</a>
+      <a href="/pyeong">평수</a>
+      <a href="/bmi">BMI</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<h1>평수 변환기 (평 ↔ ㎡)</h1>
+<p class="lead">평과 제곱미터(㎡)를 서로 변환합니다. 부동산 면적을 쉽게 확인하세요. (1평 = 약 3.3058㎡)</p>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 상단 -->
+<div class="card">
+  <div class="calc-form">
+    <div class="field-row">
+      <div class="field">
+        <label for="pyeong">평</label>
+        <input type="number" id="pyeong" placeholder="예: 25" step="0.01">
+      </div>
+      <div class="field">
+        <label for="sqm">제곱미터 (㎡)</label>
+        <input type="number" id="sqm" placeholder="예: 82.6" step="0.01">
+      </div>
+    </div>
+    <p class="result-sub" style="margin:0">한쪽에 숫자를 입력하면 다른 쪽이 자동으로 변환됩니다.</p>
+  </div>
+  <div id="result"></div>
+</div>
+
+<h2>평과 ㎡ 변환 공식</h2>
+<p>1평은 약 3.3058㎡입니다. 반대로 1㎡는 약 0.3025평입니다. 따라서 평을 ㎡로 바꿀 때는 ×3.3058, ㎡를 평으로 바꿀 때는 ÷3.3058(또는 ×0.3025)을 합니다.</p>
+
+<h2>자주 쓰는 아파트 평형</h2>
+<table class="breakdown">
+  <tr><th>평형</th><th>공급면적(㎡)</th></tr>
+  <tr><td>20평</td><td>약 66㎡</td></tr>
+  <tr><td>24평</td><td>약 79㎡</td></tr>
+  <tr><td>32평</td><td>약 106㎡</td></tr>
+  <tr><td>34평</td><td>약 112㎡</td></tr>
+  <tr><td>43평</td><td>약 142㎡</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><h3>공급면적과 전용면적이 뭔가요?</h3><p>전용면적은 실제 거주 공간이고, 공급면적은 전용면적에 복도·계단 등 공용면적을 더한 것입니다. 흔히 말하는 'OO평'은 공급면적 기준인 경우가 많습니다.</p></div>
+<div class="faq-item"><h3>분양 면적은 왜 ㎡로 표시되나요?</h3><p>2007년부터 부동산 거래 면적 표기가 ㎡로 법제화되었기 때문입니다. 이 계산기로 익숙한 평으로 바꿔 볼 수 있습니다.</p></div>
+
+<!-- 애드센스 승인 후 광고 슬롯: 본문 하단 -->
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a href="/about">사이트 소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </div>
+    <div>© 2026 계산기툴 · 모든 계산은 브라우저 안에서 이루어집니다.</div>
+  </div>
+</footer>
+<script src="/js/calc.js"></script>
+<script>
+
+(function(){
+  var R = 3.305785;
+  var p = document.getElementById("pyeong");
+  var s = document.getElementById("sqm");
+  var lock=false;
+  p.addEventListener("input", function(){
+    if(lock) return; lock=true;
+    var v=parseFloat(p.value);
+    s.value = isNaN(v)?"":(v*R).toFixed(2);
+    lock=false;
+  });
+  s.addEventListener("input", function(){
+    if(lock) return; lock=true;
+    var v=parseFloat(s.value);
+    p.value = isNaN(v)?"":(v/R).toFixed(2);
+    lock=false;
+  });
+})();
+
+</script>
+</body>
+</html>

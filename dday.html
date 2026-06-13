@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-day 날짜 계산기 - 디데이·날짜 차이 계산 | 계산기툴</title>
+<meta name="description" content="목표일까지 며칠 남았는지 D-day를 계산하거나 두 날짜 사이 일수를 계산합니다. 시험·기념일·전역일 디데이를 바로 확인하세요.">
+<link rel="canonical" href="https://calctool.pages.dev/dday">
+<meta property="og:url" content="https://calctool.pages.dev/dday">
+<meta property="og:title" content="D-day 날짜 계산기">
+<meta property="og:description" content="목표일까지 며칠 남았는지 D-day를 계산하거나 두 날짜 사이 일수를 계산합니다. 시험·기념일·전역일 디데이를 바로 확인하세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"D-day는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"기준일(보통 오늘)부터 목표일까지의 날짜 차이를 계산해 D-숫자로 표시합니다."}},{"@type":"Question","name":"두 날짜 사이 일수도 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"네. '두 날짜 사이' 모드를 선택하면 시작일과 종료일 사이의 총 일수를 계산합니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">계산기<span>툴</span></a>
+    <nav class="main-nav">
+      <a href="/salary">연봉실수령액</a>
+      <a href="/wage">시급</a>
+      <a href="/loan">대출이자</a>
+      <a href="/severance">퇴직금</a>
+      <a href="/age">만나이</a>
+      <a href="/dday">D-day</a>
+      <a href="/pyeong">평수</a>
+      <a href="/bmi">BMI</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<h1>D-day · 날짜 계산기</h1>
+<p class="lead">목표일까지 <strong>며칠 남았는지</strong>, 또는 두 날짜 사이가 <strong>며칠인지</strong> 계산합니다.</p>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 상단 -->
+<div class="card">
+  <div class="calc-form">
+    <div class="field">
+      <label>계산 종류</label>
+      <div class="radio-pills">
+        <label><input type="radio" name="mode" value="dday" checked><span>D-day (목표일까지)</span></label>
+        <label><input type="radio" name="mode" value="between"><span>두 날짜 사이</span></label>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label for="d1">시작일 / 기준일</label><input type="date" id="d1"></div>
+      <div class="field"><label for="d2">목표일 / 종료일</label><input type="date" id="d2"></div>
+    </div>
+    <button class="calc-btn" id="go">계산하기</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<h2>사용 방법</h2>
+<ol class="steps">
+  <li>계산 종류를 고릅니다. D-day는 기준일부터 목표일까지, 두 날짜 사이는 단순히 며칠 차이인지 계산합니다.</li>
+  <li>날짜 두 개를 선택합니다. (기준일을 비워 두면 오늘로 계산됩니다)</li>
+  <li>계산하기를 누르면 결과가 표시됩니다.</li>
+</ol>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><h3>D-day 계산에 오늘을 포함하나요?</h3><p>이 계산기는 두 날짜의 차이(일수)를 보여줍니다. 시험일이 오늘부터 10일 뒤면 D-10으로 표시됩니다.</p></div>
+<div class="faq-item"><h3>주수·개월도 알 수 있나요?</h3><p>네. 결과에 총 일수와 함께 대략적인 주수·개월수가 표시됩니다.</p></div>
+
+<!-- 애드센스 승인 후 광고 슬롯: 본문 하단 -->
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a href="/about">사이트 소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </div>
+    <div>© 2026 계산기툴 · 모든 계산은 브라우저 안에서 이루어집니다.</div>
+  </div>
+</footer>
+<script src="/js/calc.js"></script>
+<script>
+
+(function(){
+  function today(){ var n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+  function calc(){
+    var mode = document.querySelector("input[name=mode]:checked").value;
+    var v1 = document.getElementById("d1").value;
+    var v2 = document.getElementById("d2").value;
+    var d1 = v1 ? new Date(v1) : today();
+    if(!v2){ document.getElementById("result").innerHTML="<div class=\"note-box\">목표일/종료일을 선택하세요.</div>"; return; }
+    var d2 = new Date(v2);
+    var diff = Math.round((d2-d1)/86400000);
+    var abs = Math.abs(diff);
+    var weeks = (abs/7).toFixed(1);
+    var months = (abs/30.44).toFixed(1);
+    var headline;
+    if(mode==="dday"){
+      if(diff>0) headline="D-"+diff;
+      else if(diff===0) headline="D-day (오늘!)";
+      else headline="D+"+abs;
+    } else {
+      headline=abs+"일";
+    }
+    document.getElementById("result").innerHTML =
+      '<div class="result-box">'
+      + '<p class="result-main">'+(mode==="dday"?"목표일까지":"두 날짜 사이")+'</p>'
+      + '<p class="result-big">'+headline+'</p>'
+      + '<table class="breakdown">'
+      + '<tr><td>총 일수</td><td>'+abs.toLocaleString("ko-KR")+'일</td></tr>'
+      + '<tr><td>주수</td><td>약 '+weeks+'주</td></tr>'
+      + '<tr><td>개월수</td><td>약 '+months+'개월</td></tr>'
+      + '</table></div>';
+  }
+  document.getElementById("go").addEventListener("click", calc);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 계산기 - 체질량지수·비만도 계산 | 계산기툴</title>
+<meta name="description" content="키와 몸무게로 체질량지수(BMI)와 비만도를 계산합니다. 대한비만학회 한국 기준으로 정상 체중 범위까지 확인하세요.">
+<link rel="canonical" href="https://calctool.pages.dev/bmi">
+<meta property="og:url" content="https://calctool.pages.dev/bmi">
+<meta property="og:title" content="BMI 계산기 (체질량지수)">
+<meta property="og:description" content="키와 몸무게로 체질량지수(BMI)와 비만도를 계산합니다. 대한비만학회 한국 기준으로 정상 체중 범위까지 확인하세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#059669">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BMI는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"몸무게(kg)를 키(m)의 제곱으로 나눕니다. 예: 170cm 65kg이면 65÷(1.7×1.7)=22.5입니다."}},{"@type":"Question","name":"한국 비만 기준은?","acceptedAnswer":{"@type":"Answer","text":"대한비만학회 기준 BMI 23 이상이면 과체중, 25 이상이면 비만입니다."}}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">계산기<span>툴</span></a>
+    <nav class="main-nav">
+      <a href="/salary">연봉실수령액</a>
+      <a href="/wage">시급</a>
+      <a href="/loan">대출이자</a>
+      <a href="/severance">퇴직금</a>
+      <a href="/age">만나이</a>
+      <a href="/dday">D-day</a>
+      <a href="/pyeong">평수</a>
+      <a href="/bmi">BMI</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<h1>BMI 계산기 (체질량지수)</h1>
+<p class="lead">키와 몸무게로 <strong>체질량지수(BMI)</strong>와 비만도를 계산합니다.</p>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 상단 -->
+<div class="card">
+  <div class="calc-form">
+    <div class="field-row">
+      <div class="field"><label for="height">키 <span class="sub">(cm)</span></label><input type="number" id="height" placeholder="예: 170" step="0.1"></div>
+      <div class="field"><label for="weight">몸무게 <span class="sub">(kg)</span></label><input type="number" id="weight" placeholder="예: 65" step="0.1"></div>
+    </div>
+    <button class="calc-btn" id="go">BMI 계산하기</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<h2>BMI란?</h2>
+<p>BMI(체질량지수)는 몸무게(kg)를 키(m)의 제곱으로 나눈 값으로, 비만 정도를 간단히 가늠하는 지표입니다. 계산식은 「몸무게 ÷ (키 × 키)」이며, 키는 미터(m) 단위를 사용합니다.</p>
+
+<h2>BMI 판정 기준 (대한비만학회)</h2>
+<table class="breakdown">
+  <tr><th>BMI</th><th>판정</th></tr>
+  <tr><td>18.5 미만</td><td>저체중</td></tr>
+  <tr><td>18.5 ~ 22.9</td><td>정상</td></tr>
+  <tr><td>23 ~ 24.9</td><td>과체중(비만 전단계)</td></tr>
+  <tr><td>25 ~ 29.9</td><td>1단계 비만</td></tr>
+  <tr><td>30 이상</td><td>2단계 이상 비만</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq-item"><h3>BMI만으로 비만을 판단할 수 있나요?</h3><p>BMI는 간편하지만 근육량을 구분하지 못합니다. 근육이 많은 운동선수는 BMI가 높아도 비만이 아닐 수 있어, 허리둘레·체지방률과 함께 보는 것이 좋습니다.</p></div>
+<div class="faq-item"><h3>한국 기준과 WHO 기준이 다른가요?</h3><p>네. 아시아·태평양 기준(대한비만학회)은 BMI 23부터 과체중으로 보아 서구 기준(25)보다 엄격합니다. 이 계산기는 한국 기준을 사용합니다.</p></div>
+
+<div class="note-box">참고용 지표이며 의학적 진단이 아닙니다. 정확한 건강 상태는 의료기관 상담을 권장합니다.</div>
+<!-- 애드센스 승인 후 광고 슬롯: 본문 하단 -->
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a href="/about">사이트 소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+    </div>
+    <div>© 2026 계산기툴 · 모든 계산은 브라우저 안에서 이루어집니다.</div>
+  </div>
+</footer>
+<script src="/js/calc.js"></script>
+<script>
+
+(function(){
+  function calc(){
+    var h = parseFloat(document.getElementById("height").value);
+    var w = parseFloat(document.getElementById("weight").value);
+    if(!h||!w||h<=0||w<=0){ document.getElementById("result").innerHTML="<div class=\"note-box\">키와 몸무게를 입력하세요.</div>"; return; }
+    var m = h/100;
+    var bmi = w/(m*m);
+    var cat, color;
+    if(bmi<18.5){cat="저체중";}
+    else if(bmi<23){cat="정상";}
+    else if(bmi<25){cat="과체중 (비만 전단계)";}
+    else if(bmi<30){cat="1단계 비만";}
+    else {cat="2단계 이상 비만";}
+    var lo=(18.5*m*m), hi=(22.9*m*m);
+    document.getElementById("result").innerHTML =
+      '<div class="result-box">'
+      + '<p class="result-main">체질량지수 (BMI)</p>'
+      + '<p class="result-big">' + bmi.toFixed(1) + '</p>'
+      + '<p class="result-sub">판정: <strong>'+cat+'</strong></p>'
+      + '<table class="breakdown">'
+      + '<tr><td>키 '+h+'cm 기준 정상 체중</td><td>'+lo.toFixed(1)+' ~ '+hi.toFixed(1)+'kg</td></tr>'
+      + '</table></div>';
+  }
+  document.getElementById("go").addEventListener("click", calc);
+})();
+
+</script>
+</body>
+</html>
